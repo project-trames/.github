@@ -5,7 +5,7 @@
 Please report suspected security vulnerabilities privately. **Do not open public GitHub issues or pull requests for security-sensitive bugs.**
 
 * **Preferred**: Use GitHub's **[Private Vulnerability Reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-communicating-vulnerabilities/privately-reporting-a-security-vulnerability)** on the affected repository (Security → Report a vulnerability).
-* **Email**: If private reporting is unavailable, email `a123edcrfv@gmail.com` with the subject line `[Trames Security] Brief Description`.
+* **Email**: If private reporting is unavailable, email `project-trames@outlook.com` with the subject line `[Trames Security] Brief Description`.
 
 Non-security compatibility bugs, ordinary guest panics, and feature requests should be reported via standard public issues. If you are unsure whether an issue has security implications, report it privately first.
 

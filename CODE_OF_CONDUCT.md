@@ -37,7 +37,7 @@ This Code of Conduct applies to all spaces managed by the Trames project, includ
 
 If you experience or witness unacceptable behavior, please report it privately:
 
-* **Email**: [a123edcrfv@gmail.com](mailto:a123edcrfv@gmail.com)
+* **Email**: [project-trames@outlook.com](mailto:project-trames@outlook.com)
 * **Subject**: `[Trames Conduct] Brief description`
 
 Please include links, context, and a description of what occurred. All reports will be reviewed promptly and kept confidential.

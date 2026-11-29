@@ -1,0 +1,48 @@
+{
+  "status": "draft-not-active",
+  "provider": "CLA Assistant hosted GitHub App",
+  "provider_url": "https://cla-assistant.io",
+  "repository_selection": "only-selected-repositories",
+  "repositories": [
+    "project-trames/trames-ipad",
+    "project-trames/trames-runtime"
+  ],
+  "recipient": {
+    "kind": "individual",
+    "github_login": "kb5000",
+    "legal_name": null,
+    "contact_email": "project-trames@outlook.com"
+  },
+  "agreement": {
+    "proposed_version": "1.0",
+    "local_draft": "CLA.md",
+    "signing_gist_url": null,
+    "approved": false
+  },
+  "contribution_notice": "CONTRIBUTING-ADDENDUM.md",
+  "pr_notice": "PR-NOTICE.md",
+  "required_status": {
+    "context": null,
+    "integration_id": null,
+    "discover_from_real_provider_check": true
+  },
+  "allowlist": [],
+  "policy": {
+    "copyright_assignment": false,
+    "commercial_sublicensing": true,
+    "third_party_rights_unchanged": true,
+    "public_license_files_unchanged": true,
+    "retroactive_signature_import": false,
+    "other_repositories_in_scope": false
+  },
+  "activation_prerequisites": [
+    "Owner-approved wording",
+    "Recipient legal name",
+    "Legal review",
+    "Final versioned Gist",
+    "GitHub App permission and terms review",
+    "Two-repository signing tests",
+    "Observed status context and provider ID",
+    "Direct-main and bypass policy review"
+  ]
+}
