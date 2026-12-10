@@ -28,9 +28,11 @@ body:
       label: Execution backend
       options:
         - Not sure
-        - AArch64 interpreter
+        - aarch64 interpreter (iPad / Android)
+        - aarch64 JIT (Android)
         - HVF (Mac)
-        - KVM (Linux)
+        - KVM (Linux / trames-run)
+        - WHPX (Windows)
         - Not applicable
     validations:
       required: true

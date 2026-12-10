@@ -19,7 +19,7 @@ body:
     id: scope
     attributes:
       label: Affected product or platform
-      placeholder: Mac, iPad, Linux, Runtime, CLI, or organization documentation
+      placeholder: Mac, Windows, Linux, iPad, Android, trames-run, Runtime, CLI, or organization documentation
   - type: textarea
     id: alternatives
     attributes:
