@@ -10,11 +10,14 @@ Trames is split into several repositories. Please direct issues and pull request
 
 | Area | Repository |
 | :--- | :--- |
-| **Userspace Linux Kernel** (Syscalls, processes, VFS, memory, networking) | [trames-runtime](https://github.com/kb5000/trames-runtime) |
-| **macOS Workspace** (HVF execution, Metal/Wayland host integration) | [trames-mac](https://github.com/kb5000/trames-mac) |
-| **iPadOS Workspace** (AArch64 interpreter, iPad UI, and platform integration) | [trames-ipad](https://github.com/kb5000/trames-ipad) |
-| **Linux Host** (KVM backend, CLI qualification, display testing) | [trames-linux](https://github.com/kb5000/trames-linux) |
-| **Shared CLI** (Command-line parsing and client utilities) | [trames-cli](https://github.com/kb5000/trames-cli) |
+| **Userspace Linux Kernel** (Syscalls, processes, VFS, memory, networking, execution contracts) | [trames-runtime](https://github.com/project-trames/trames-runtime) |
+| **macOS Workspace** (HVF execution, Metal/Wayland host integration) | [trames-mac](https://github.com/project-trames/trames-mac) |
+| **Windows Workspace** (WHPX `amd64` execution, WinUI 3, native Vulkan/Wayland desktop) | [trames-windows](https://github.com/project-trames/trames-windows) |
+| **Linux Host** (KVM `aarch64`/`amd64` backend, desktop, CLI qualification) | [trames-linux](https://github.com/project-trames/trames-linux) |
+| **iPadOS Workspace** (Non-JIT `aarch64` interpreter, iPad UI, and platform integration) | [trames-ipad](https://github.com/project-trames/trames-ipad) |
+| **Android Workspace** (Non-root Android app, opt-in `aarch64` JIT) | [trames-android](https://github.com/project-trames/trames-android) |
+| **OCI Container Runtime** (`runsc` alternative for Docker, Podman, containerd, Kubernetes) | [trames-run](https://github.com/project-trames/trames-run) |
+| **Shared CLI** (Command-line parsing, PTY lifecycle, and IPC client utilities) | [trames-cli](https://github.com/project-trames/trames-cli) |
 | **Community & Meta** (Organization profile, documentation, and shared templates) | [project-trames/.github](https://github.com/project-trames/.github) |
 
 *Not sure where an issue belongs?* File it under the product where you observed the behavior (e.g., `trames-mac` or `trames-ipad`) with your setup details. Maintainers will help route it to the right place.

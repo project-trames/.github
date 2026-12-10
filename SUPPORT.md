@@ -4,9 +4,12 @@
 
 Start with the README and setup documentation for the product you are using:
 
-- [Mac](https://github.com/kb5000/trames-mac#readme)
-- [iPad](https://github.com/kb5000/trames-ipad#readme)
-- [Linux](https://github.com/kb5000/trames-linux#readme)
+- [Mac](https://github.com/project-trames/trames-mac#readme)
+- [Windows](https://github.com/project-trames/trames-windows#readme)
+- [Linux](https://github.com/project-trames/trames-linux#readme)
+- [iPad](https://github.com/project-trames/trames-ipad#readme)
+- [Android](https://github.com/project-trames/trames-android#readme)
+- [trames-run (OCI Runtime)](https://github.com/project-trames/trames-run#readme)
 
 Search the product's existing issues before opening a new one. If the documentation
 does not answer your question, open a **Question / setup help** issue in that
