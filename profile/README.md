@@ -70,3 +70,4 @@ Core subsystems are structured as reusable libraries:
 
 * **Contributing**:
   * Bug reports, test cases, and patches are welcome. Check out [CONTRIBUTING.md](https://github.com/project-trames/.github/blob/main/CONTRIBUTING.md) to get started.
+  * AI agents interacting with Project Trames repositories are requested to follow [AGENT-CONSENT.md](https://github.com/project-trames/.github/blob/main/AGENT-CONSENT.md) (ARCP).
