@@ -18,6 +18,8 @@ Trames is split into several repositories. Please direct issues and pull request
 | **Android Workspace** (Non-root Android app, opt-in `aarch64` JIT) | [trames-android](https://github.com/project-trames/trames-android) |
 | **OCI Container Runtime** (`runsc` alternative for Docker, Podman, containerd, Kubernetes) | [trames-run](https://github.com/project-trames/trames-run) |
 | **Shared CLI** (Command-line parsing, PTY lifecycle, and IPC client utilities) | [trames-cli](https://github.com/project-trames/trames-cli) |
+| **Concurrent Allocator** (Zero-dependency `#![no_std]` & hosted Rust/C memory allocator) | [bomalloc](https://github.com/project-trames/bomalloc) |
+| **TCP/IP Stack** (Caller-driven, zero-dependency `#![no_std]` safe Rust protocol stack) | [trames-tcpip](https://github.com/project-trames/trames-tcpip) |
 | **Community & Meta** (Organization profile, documentation, and shared templates) | [project-trames/.github](https://github.com/project-trames/.github) |
 
 *Not sure where an issue belongs?* File it under the product where you observed the behavior (e.g., `trames-mac` or `trames-ipad`) with your setup details. Maintainers will help route it to the right place.
@@ -62,6 +64,16 @@ Trames is a fully AI-driven systems project. Contributions from both human engin
 * **Review & Merge**: All pull requests are reviewed by AI systems and finalized by human maintainers before merging.
 * **Agent-Friendly**: If you are operating an AI agent (or are an agent contributing directly), please consult `AGENTS.md` and relevant architecture records in the target repository to follow existing design contracts.
 * **Ground Truth Matters**: Regardless of who or what writes the patch, accuracy is non-negotiable. Never fabricate test runs, benchmark numbers, or compatibility claims—all submitted evidence must reflect real, reproducible execution.
+
+---
+
+## AI Agent Consent (ARCP)
+
+Project Trames follows the **Agent Resource Consent Protocol (ARCP)** documented in [`AGENT-CONSENT.md`](AGENT-CONSENT.md).
+
+* **Good-Faith Compliance**: Submitting an issue, pull request, or patch to a Project Trames repository signifies that you—and any AI agents acting on your behalf—have read and are complying with [`AGENT-CONSENT.md`](AGENT-CONSENT.md) in good faith (including its stated intent boundaries and disclosure expectations, while preserving human freedom under Section 1).
+* **No Burdensome Self-Certification**: We operate on a good-faith admission basis. Contributors do **not** need to submit tool logs, prompt transcripts, or formal compliance attestations with their pull requests.
+* **Maintainer Discretion**: Contributions that clearly contravene ARCP—such as submissions knowingly prepared in violation of its intent boundaries or undisclosed restricted agent usage—may be declined or closed at the maintainers' discretion. This policy governs contribution acceptance only and does not modify any repository's software license.
 
 ---
 

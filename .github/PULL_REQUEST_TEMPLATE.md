@@ -17,3 +17,7 @@ changes can describe link, content, and rendering checks. -->
 
 <!-- Note observable behavior changes, limitations, dependencies, attribution,
 or migration requirements when relevant. Omit this section if it adds no information. -->
+
+---
+
+- [ ] This submission complies with [`AGENT-CONSENT.md`](https://github.com/project-trames/.github/blob/main/AGENT-CONSENT.md).
