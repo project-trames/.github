@@ -5,7 +5,7 @@
 <p align="center">
   <a href="#the-project">The Project</a> ·
   <a href="#products">Products</a> ·
-  <a href="#shared-components">Shared Components</a> ·
+  <a href="#shared-components--standalone-libraries">Shared &amp; Crates</a> ·
   <a href="#get-started">Get Started</a> ·
   <a href="https://github.com/project-trames/.github/blob/main/CONTRIBUTING.md">Contribute</a>
 </p>
@@ -14,60 +14,61 @@
 
 ## The Project
 
-Trames is a modular userspace Linux runtime written primarily in Rust.
+**Project Trames** builds a modular, pure-Rust Linux runtime and reusable systems infrastructure—running unmodified `aarch64` and `amd64` Linux binaries across desktops, mobile devices, and OCI containers without booting a separate guest Linux kernel.
 
-Rather than shipping a monolithic virtual machine with a separate guest Linux kernel, Trames decouples OS semantics, instruction execution, and host integration:
+Trames decouples Linux OS semantics, instruction execution, and host integration:
 
-* **Userspace Linux Kernel**: Implements Linux syscalls, virtual processes, memory mapping, filesystems, cgroups, and networking in user space for both `aarch64` and `amd64` guests.
-* **Pluggable Execution Engines**: Runs unmodified Linux binaries using the best engine for each host—a non-JIT `aarch64` interpreter on iPadOS, opt-in `aarch64` JIT on Android, Apple `Hypervisor.framework` (HVF) on macOS, KVM (`aarch64` & `amd64`) on Linux, and Windows Hypervisor Platform (WHPX `amd64`) on Windows.
-* **Host Adapters**: Bridges graphics (Wayland/Xwayland), GPU acceleration (Vulkan/Metal/DXGI), audio, files, and input directly into the guest.
+* **One Shared Rust Linux Kernel (Hosted & Freestanding Guest)**: Implements Linux syscalls, processes, signals, futexes, virtual memory, VFS, cgroups v2, seccomp BPF, and virtual networking in Rust. The **Hosted** backend runs the kernel directly in the sandbox process; the **Guest** backend links the *exact same* `#![no_std]` kernel into a freestanding VM image over device queues.
+* **Pluggable Execution Engines**: Matches each platform with its native execution path—Apple `Hypervisor.framework` (HVF) on macOS, KVM (`aarch64` & `amd64`) on Linux, Windows Hypervisor Platform (WHPX `amd64`) on Windows, Fastmem `aarch64` JIT (`trames-jit-v2`) on non-root Android, and a non-JIT `aarch64` interpreter on iPadOS.
+* **Native Host Bridges**: Maps Wayland/Xwayland windows, Vulkan/Zink GPU acceleration (Metal / DXGI / Vulkan), hardware video decode, audio (CoreAudio / WinMM), files, and raw PTYs straight into Linux workloads.
+* **Reusable `no_std` Building Blocks**: Core subsystems such as [`bomalloc`](https://github.com/project-trames/bomalloc) and [`trames-tcpip`](https://github.com/project-trames/trames-tcpip) are developed as standalone, zero-dependency Rust libraries usable far beyond Trames.
 
-Because the underlying Linux implementation is shared, compatibility improvements and performance work in `trames-runtime` automatically benefit every platform.
-
-Trames runs unmodified `aarch64` and `amd64` Linux binaries, supporting terminal utilities, graphical desktop workspaces, developer toolchains, and isolated OCI containers.
+Because the Linux kernel and core libraries are shared, compatibility fixes and performance gains in `trames-runtime` flow across every product.
 
 ---
 
 ## Products
 
-| Product | Description | Status |
+| Product | Description | Latest / Status |
 | :--- | :--- | :--- |
-| [**Trames Mac**](https://github.com/project-trames/trames-mac) | Desktop Linux workspace for Apple Silicon macOS powered by native HVF execution and Metal/Wayland graphics. | In development |
-| [**Trames iPad**](https://github.com/project-trames/trames-ipad) | Local Linux terminal and graphical workspace for iPadOS using a non-JIT `aarch64` interpreter. | In development |
-| [**Trames Linux**](https://github.com/project-trames/trames-linux) | Linux host environment using KVM (`aarch64` & `amd64`) for headless workloads, desktop windows, and Vulkan compute. | In development |
-| [**Trames Windows**](https://github.com/project-trames/trames-windows) | Native `amd64` Linux workspace for Windows powered by Windows Hypervisor Platform (WHPX), WinUI 3, and Vulkan. | In development |
-| [**Trames Android**](https://github.com/project-trames/trames-android) | Non-root Linux workspace for Android hosts using the shared runtime and opt-in `aarch64` JIT. | In development |
-| [**trames-run**](https://github.com/project-trames/trames-run) | Standard OCI Runtime (`runsc` alternative) for Docker, Podman, containerd, and Kubernetes powered by KVM and `trames-runtime`. | Architecture ready |
+| [**Trames Mac**](https://github.com/project-trames/trames-mac) | Desktop Linux workspace for Apple Silicon macOS powered by Hosted & Guest HVF, native AppKit/Metal Wayland windows, Vulkan/Zink, CoreAudio, and hardware video decode. | [`v1.5.5`](https://github.com/project-trames/trames-mac/releases/latest) |
+| [**Trames Windows**](https://github.com/project-trames/trames-windows) | Native `amd64` Linux workspace for Windows powered by Hosted & Guest WHPX, WinUI 3, native Vulkan/Wayland desktop, and WinMM audio. | [`v0.1.0`](https://github.com/project-trames/trames-windows/releases/latest) |
+| [**Trames Linux**](https://github.com/project-trames/trames-linux) | Linux host workspace using Hosted & Guest KVM (`aarch64` & `amd64`) for headless workloads, desktop windows, and Vulkan compute. | [`v0.1.0`](https://github.com/project-trames/trames-linux/releases/latest) |
+| [**Trames iPad**](https://github.com/project-trames/trames-ipad) | Local Linux terminal and graphical workspace for iPadOS powered by a non-JIT `aarch64` interpreter. | [`v1.7.0`](https://github.com/project-trames/trames-ipad/releases/latest) |
+| [**Trames Android**](https://github.com/project-trames/trames-android) | Non-root Linux workspace for Android powered by the shared runtime and Fastmem `aarch64` JIT (`trames-jit-v2`). | [`v0.2.5`](https://github.com/project-trames/trames-android/releases/latest) |
+| [**trames-run**](https://github.com/project-trames/trames-run) | Rootless OCI v1.2 container runtime for Linux (`amd64` & `aarch64`) bundling Hosted & Guest KVM in one static musl binary, with Docker & Podman entry points. | [`v0.1.0`](https://github.com/project-trames/trames-run/releases/latest) *(experimental)* |
 | **Tramix** | A standalone operating system powered by Trames, using Linux for underlying hardware drivers. | Concept |
 
 ---
 
-## Shared Components
+## Shared Components & Standalone Libraries
 
-Core subsystems are structured as reusable libraries:
+Core subsystems are structured as modular repositories—including standalone `no_std` crates published to crates.io:
 
-| Component | Responsibility | Status |
+| Component | Responsibility | Latest / Status |
 | :--- | :--- | :--- |
-| [**trames-runtime**](https://github.com/project-trames/trames-runtime) | The shared userspace Linux kernel (`aarch64` & `amd64`), syscall layer, virtual memory, VFS, networking, graphics bridges, and interpreter/JIT engines. | In development |
-| [**trames-cli**](https://github.com/project-trames/trames-cli) | Shared command-line interfaces, raw PTY management, and framed session/exec IPC clients. | In development |
-| **Network Stack** | Standalone packaging of the pure-Rust userspace networking stack. | Planned |
-| **CPU Engine** | Standalone packaging of the pluggable execution and interpreter/JIT libraries. | Planned |
+| [**trames-runtime**](https://github.com/project-trames/trames-runtime) | Shared pure-Rust Linux kernel (`aarch64` & `amd64`) for both Hosted userspace and freestanding Guest VMs: syscalls, memory, VFS, networking, graphics/audio/video bridges, interpreter, and `trames-jit-v2`. | Active |
+| [**bomalloc**](https://github.com/project-trames/bomalloc) | Ownership-aware concurrent memory allocator in pure Rust: zero-dependency `#![no_std]` core (`bomalloc-core`), drop-in `#[global_allocator]` (`bomalloc`), and C ABI (`bomalloc-ffi`). | [`v0.4.0`](https://github.com/project-trames/bomalloc/releases/latest) · [crates.io](https://crates.io/crates/bomalloc) |
+| [**trames-tcpip**](https://github.com/project-trames/trames-tcpip) | Caller-driven, zero-dependency `#![no_std]` TCP/IP stack in `#![forbid(unsafe_code)]` Rust (`trames-tcpip-wire` & `trames-tcpip-core`) for virtual networks, TUN gateways, and freestanding kernels. | [`v0.1.1`](https://crates.io/crates/trames-tcpip-core) · [crates.io](https://crates.io/crates/trames-tcpip-core) |
+| [**trames-cli**](https://github.com/project-trames/trames-cli) | Shared host CLI, raw PTY management, and framed session/exec IPC clients. | Active |
+| **CPU Engine** | Standalone packaging of the pluggable execution, interpreter, and JIT libraries. | Planned |
 
 ---
 
 ## Get Started
 
-* **Workspaces & Runtimes**:
-  * [**Trames Mac**](https://github.com/project-trames/trames-mac#readme) — hardware-accelerated desktop Linux on Apple Silicon macOS (HVF).
-  * [**Trames Windows**](https://github.com/project-trames/trames-windows#readme) — native `amd64` Linux workspace on Windows (WHPX + WinUI 3).
-  * [**Trames Linux**](https://github.com/project-trames/trames-linux#readme) — KVM-backed `aarch64` & `amd64` execution, desktop, and Vulkan compute on Linux.
-  * [**Trames iPad**](https://github.com/project-trames/trames-ipad#readme) — local terminal and graphical Linux on iPadOS (non-JIT interpreter).
-  * [**Trames Android**](https://github.com/project-trames/trames-android#readme) — non-root Linux workspace on Android (`aarch64` JIT).
-  * [**trames-run**](https://github.com/project-trames/trames-run#readme) — OCI container runtime (`runsc` alternative) on KVM.
+* **Desktop, Mobile & Container Runtimes**:
+  * [**Trames Mac**](https://github.com/project-trames/trames-mac#readme) — Apple Silicon macOS Linux workspace (HVF + Metal/Vulkan).
+  * [**Trames Windows**](https://github.com/project-trames/trames-windows#readme) — Windows `amd64` Linux workspace (WHPX + WinUI 3 + Vulkan).
+  * [**Trames Linux**](https://github.com/project-trames/trames-linux#readme) — Linux `aarch64` & `amd64` KVM workspace and Vulkan compute.
+  * [**Trames iPad**](https://github.com/project-trames/trames-ipad#readme) — iPadOS local terminal and graphical Linux (non-JIT interpreter).
+  * [**Trames Android**](https://github.com/project-trames/trames-android#readme) — non-root Android Linux workspace (`aarch64` JIT v2).
+  * [**trames-run**](https://github.com/project-trames/trames-run#readme) — rootless OCI v1.2 container runtime on Linux KVM (Hosted & Guest).
 
-* **Architecture**:
-  * Read the [Runtime Overview](https://github.com/project-trames/trames-runtime#readme) to see how system calls, virtual memory, execution engines, and networking are implemented.
+* **Standalone Rust Crates**:
+  * [**bomalloc**](https://github.com/project-trames/bomalloc#readme) — concurrent `#![no_std]` & hosted memory allocator (`cargo add bomalloc`).
+  * [**trames-tcpip**](https://github.com/project-trames/trames-tcpip#readme) — caller-driven `#![no_std]` safe Rust TCP/IP stack (`cargo add trames-tcpip-core`).
 
-* **Contributing**:
-  * Bug reports, test cases, and patches are welcome. Check out [CONTRIBUTING.md](https://github.com/project-trames/.github/blob/main/CONTRIBUTING.md) to get started.
-  * AI agents interacting with Project Trames repositories are requested to follow [AGENT-CONSENT.md](https://github.com/project-trames/.github/blob/main/AGENT-CONSENT.md) (ARCP).
+* **Architecture & Contributing**:
+  * Explore the [Runtime Overview](https://github.com/project-trames/trames-runtime#readme) for syscall, virtual memory, execution engine, and networking internals.
+  * Bug reports, reproduction cases, and patches are welcome—see [CONTRIBUTING.md](https://github.com/project-trames/.github/blob/main/CONTRIBUTING.md) and our [AI Agent Consent (ARCP)](https://github.com/project-trames/.github/blob/main/AGENT-CONSENT.md) policy.
